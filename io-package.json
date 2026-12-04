@@ -124,6 +124,7 @@
 		"license": "MIT",
 		"main": "build/main.js",
 		"mode": "daemon",
+		"declareUsedResources": true,
 		"icon": "ble.png",
 		"enabled": true,
 		"extIcon": "https://raw.githubusercontent.com/AlCalzone/ioBroker.ble/master/admin/ble.png",
