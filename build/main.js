@@ -25,6 +25,7 @@ var import_global = require("./lib/global");
 var import_iobroker_objects = require("./lib/iobroker-objects");
 var import_object_cache = require("./lib/object-cache");
 var import_scanProcessInterface = require("./lib/scanProcessInterface");
+var import_usedResources = require("./lib/usedResources");
 var import_net = require("net");
 var import_plugins = __toESM(require("./plugins"));
 let enabledPlugins;
@@ -226,6 +227,11 @@ function handleMessage(message) {
       break;
     case "driverState":
       adapter.setState("info.driverState", message.driverState, true);
+      if (message.driverState === "poweredOn" && scanProcess && process.platform === "linux") {
+        void (0, import_usedResources.registerUsedResource)(adapter, "bluetooth", {
+          hci: `hci${adapter.config.hciDevice || 0}`
+        });
+      }
       break;
     case "error":
     case "fatal":
